@@ -25,10 +25,8 @@
     else s = s.replace(/(\p{N})\.(\p{N})/gu, '$1٫$2').replace(/(\p{N}),(\p{N})/gu, '$1٬$2');
     return s;
   }
-  function normalizeLetters(s, o) {
-    s = s.replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ک/g, 'ك').replace(/ی/g, 'ي');
-    if (o && o.taMarbuta) s = s.replace(/ة/g, 'ه');
-    return s;
+  function normalizeLetters(s) {
+    return s.replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ک/g, 'ك').replace(/ی/g, 'ي');
   }
   function fixPunct(s) {
     const latinOrDigit = c => /[A-Za-z0-9٠-٩۰-۹]/.test(c);
@@ -36,6 +34,8 @@
       const before = str[off - 1] || '', after = str[off + m.length] || '';
       // لا تلمس . أو : أو ، وهي داخل رقم أو رابط أو بريد (جانباها لاتيني/رقم وبلا مسافات)
       if (!/\s/.test(m) && /[.,:]/.test(p) && latinOrDigit(before) && latinOrDigit(after)) return m;
+      // لا تلمس "://" ولا النقطتين داخل رابط أو بريد
+      if (p === ':' && after === '/') return m;
       const map = { ',': '،', ';': '؛', '?': '؟' };
       return (map[p] || p) + ' ';
     }).replace(/ +$/gm, '').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
@@ -50,7 +50,8 @@
     if (o.tashkeel) s = s.replace(TASHKEEL, '');
     if (o.quranic) s = s.replace(QURAN, '');
     if (o.tatweel) s = s.replace(TATWEEL, '');
-    if (o.letters) s = normalizeLetters(s, o);
+    if (o.letters) s = normalizeLetters(s);
+    if (o.taMarbuta) s = s.replace(/ة/g, 'ه');
     if (o.digits === 'ar' || o.digits === 'en') s = digits(s, o.digits);
     if (o.punct) s = fixPunct(s);
     if (o.spaces) s = s.replace(/[ \t\u00A0]+/g, ' ').replace(/ *\n */g, '\n');
