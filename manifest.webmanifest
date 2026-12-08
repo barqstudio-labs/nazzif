@@ -1,0 +1,17 @@
+{
+  "name": "نظّف — منظّف النصوص العربية",
+  "short_name": "نظّف",
+  "description": "تنظيف النص العربي: إزالة التشكيل والتطويل، توحيد الألف والياء، تحويل الأرقام، وتنسيق واتساب. يعمل بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#016161",
+  "theme_color": "#016161",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
