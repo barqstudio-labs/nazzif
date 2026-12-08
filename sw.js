@@ -1,5 +1,5 @@
 /* نظّف — service worker. الشبكة أولًا للملفات، والكاش للأيقونات بس. */
-var CACHE = 'nazzif-v1';
+var CACHE = 'nazzif-v2';
 var PREFIX = 'nazzif-';
 var ASSETS = ['./', './index.html', './styles.css', './style.css', './app.js', './clean.js', './nawa.js', './manifest.webmanifest', './icon.svg'];
 
